@@ -43,6 +43,7 @@ jobs:
             markdown:
               - '**.md'
               - '.github/workflows/markdown-lint.yml'
+              - 'scripts/check-toc.mjs'
 
   markdown-toc:
     needs: [changes]
@@ -63,18 +64,8 @@ jobs:
         with:
           node-version: 26
 
-      - name: Install markdown-toc
-        run: npm install --global markdown-toc@1.2.0
-
       - name: Verify markdown TOC
-        run: |
-          markdown-toc --bullets "-" -i CONTRIBUTING.md
-
-          git diff --exit-code -- CONTRIBUTING.md || {
-            echo "markdown table of contents is out of date"
-            echo 'run: markdown-toc --bullets "-" -i CONTRIBUTING.md'
-            exit 1
-          }
+        run: node scripts/check-toc.mjs CONTRIBUTING.md
 
   skip-markdown-lint:
     needs: [changes]
