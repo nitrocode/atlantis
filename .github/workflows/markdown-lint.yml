@@ -44,6 +44,7 @@ jobs:
               - '**.md'
               - '.github/workflows/markdown-lint.yml'
               - 'scripts/check-toc.mjs'
+              - 'scripts/check-toc.test.mjs'
 
   markdown-toc:
     needs: [changes]
@@ -63,6 +64,9 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
+
+      - name: Test markdown TOC script
+        run: node --test scripts/check-toc.test.mjs
 
       - name: Verify markdown TOC
         run: node scripts/check-toc.mjs CONTRIBUTING.md
